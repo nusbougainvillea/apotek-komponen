@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apotek Komponen – Mitra Andalan Teknik Kamal-Telang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --navy:        #0b1f3a;
+      --navy-light:  #132845;
+      --navy-deep:   #071529;
+      --gold:        #e8a917;
+      --gold-light:  #f5c842;
+      --gold-dark:   #c8920f;
+      --white:       #ffffff;
+      --off-white:   #f4f6fa;
+      --gray:        #6b7280;
+      --gray-light:  #e5e7eb;
+      --red-badge:   #dc2626;
+      --shadow:      0 4px 20px rgba(11,31,58,0.13);
+      --shadow-card: 0 6px 30px rgba(11,31,58,0.18);
+      --radius:      10px;
+      --transition:  all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: #1e293b;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       TOP BAR
+    ============================================================ */
+    #topbar {
+      background: var(--navy-deep);
+      padding: 6px 0;
+      width: 100%;
+      z-index: 1000;
+      position: relative;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #b0c4de;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: var(--transition);
+    }
+
+    .topbar-item:hover { color: var(--gold); }
+
+    .topbar-item .ico {
+      width: 16px; height: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* WhatsApp icon SVG inline */
+    .topbar-item svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: #b0c4de;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .social-btn:hover { background: var(--gold); color: var(--navy); }
+    .social-btn svg { width: 13px; height: 13px; fill: currentColor; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(11,31,58,0.10);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      transition: box-shadow 0.3s;
+    }
+
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+    }
+
+    /* Logo */
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-badge::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; right: -4px;
+      width: 18px; height: 18px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .logo-badge svg { width: 22px; height: 22px; fill: var(--white); position: relative; z-index: 1; }
+
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+
+    .logo-main {
+      font-size: 17px;
+      font-weight: 800;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .logo-main span { color: var(--gold-dark); }
+
+    .logo-sub {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--gray);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Nav Menu */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu li a {
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      border-radius: 6px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 14px; right: 14px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .nav-menu li a:hover { color: var(--navy); background: var(--off-white); }
+    .nav-menu li a:hover::after { transform: scaleX(1); }
+    .nav-menu li a.active { color: var(--navy); }
+    .nav-menu li a.active::after { transform: scaleX(1); }
+
+    .nav-cta {
+      margin-left: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+      color: var(--navy) !important;
+      font-weight: 700 !important;
+      padding: 8px 18px !important;
+      border-radius: 6px !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ============================================================
+       HERO BANNER
+    ============================================================ */
+    #hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Layered background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 50%, #1a3a6e 100%);
+      z-index: 0;
+    }
+
+    /* Diagonal accent */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -80px;
+      width: 500px; height: 500px;
+      background: linear-gradient(135deg, rgba(232,169,23,0.18), rgba(232,169,23,0.04));
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -60px;
+      width: 400px; height: 400px;
+      background: linear-gradient(45deg, rgba(232,169,23,0.10), transparent);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* Grid overlay texture */
+    .hero-grid-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Diagonal slice on right */
+    .hero-slice {
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 45%;
+      background: linear-gradient(135deg, rgba(232,169,23,0.07), rgba(100,160,255,0.05));
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Left: Text block */
+    .hero-left { flex: 1; animation: fadeInLeft 0.8s ease both; }
+
+    @keyframes fadeInLeft {
+      from { opacity:0; transform:translateX(-30px); }
+      to   { opacity:1; transform:translateX(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,169,23,0.18);
+      border: 1px solid rgba(232,169,23,0.35);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+
+    .hero-title .gold-txt { color: var(--gold); }
+
+    .hero-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 28px;
+      max-width: 380px;
+    }
+
+    /* Service list */
+    .hero-service-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      max-width: 340px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-service-box h3 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .hero-service-box ul { display: flex; flex-direction: column; gap: 8px; }
+
+    .hero-service-box li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero-service-box li .dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--navy);
+      font-weight: 700; font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 18px rgba(232,169,23,0.40);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,169,23,0.55);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-weight: 600; font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Right: Hero mockup panel */
+    .hero-right {
+      flex: 0 0 320px;
+      animation: fadeInRight 0.8s 0.2s ease both;
+    }
+
+    @keyframes fadeInRight {
+      from { opacity:0; transform:translateX(30px); }
+      to   { opacity:1; transform:translateX(0); }
+    }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px; right: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+      border-radius: 14px 14px 0 0;
+    }
+
+    .panel-title {
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* Mini component thumbnails */
+    .panel-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-thumb {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 6px;
+      font-size: 10px; font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      transition: var(--transition);
+      cursor: default;
+    }
+
+    .panel-thumb:hover { background: rgba(232,169,23,0.12); border-color: rgba(232,169,23,0.3); }
+
+    .panel-thumb .th-ico {
+      font-size: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    .panel-stat {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px; padding: 10px 14px;
+    }
+
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 10px; color: rgba(255,255,255,0.55); }
+
+    /* Floating WA button */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 9999;
+      display: flex; align-items: center; gap: 10px;
+      background: #25d366;
+      color: var(--white);
+      font-size: 13px; font-weight: 700;
+      padding: 12px 20px 12px 14px;
+      border-radius: 50px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+      cursor: pointer;
+      transition: var(--transition);
+      animation: pulse-wa 2.5s infinite;
+    }
+
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,0.45); }
+      50%      { box-shadow: 0 6px 38px rgba(37,211,102,0.70); }
+    }
+
+    .wa-float:hover { transform: scale(1.06); background: #1dbd5c; }
+
+    .wa-float svg { width: 22px; height: 22px; fill: var(--white); flex-shrink: 0; }
+
+    /* ============================================================
+       INTRODUCTION TEXT
+    ============================================================ */
+    #intro {
+      background: var(--white);
+      padding: 60px 20px 56px;
+      text-align: center;
+      position: relative;
+    }
+
+    #intro::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+    }
+
+    .intro-inner { max-width: 780px; margin: 0 auto; }
+
+    .intro-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8f4ff, #f0f8ff);
+      border: 1px solid #c3dff9;
+      color: var(--navy);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .intro-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .intro-title span { color: var(--gold-dark); }
+
+    .intro-desc {
+      font-size: 14.5px;
+      color: #475569;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ============================================================
+       SERVICES GRID
+    ============================================================ */
+    #services {
+      background: var(--off-white);
+      padding: 64px 20px 72px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      color: var(--gray);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .section-header .underline-bar {
+      width: 56px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Card */
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+      transition: var(--transition);
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .service-card:nth-child(1) { animation-delay: 0.0s; }
+    .service-card:nth-child(2) { animation-delay: 0.1s; }
+    .service-card:nth-child(3) { animation-delay: 0.2s; }
+    .service-card:nth-child(4) { animation-delay: 0.3s; }
+
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card); }
+
+    /* Thumbnail */
+    .card-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--gray-light);
+    }
+
+    /* Placeholder images via colored background + icon */
+    .card-thumb.t1 { background: linear-gradient(135deg, #0f2a54, #1a4a8a); }
+    .card-thumb.t2 { background: linear-gradient(135deg, #1a3a1a, #2a6a2a); }
+    .card-thumb.t3 { background: linear-gradient(135deg, #4a1a00, #8a3a00); }
+    .card-thumb.t4 { background: linear-gradient(135deg, #1a1a4a, #3a2a6a); }
+
+    .thumb-icon {
+      font-size: 54px;
+      opacity: 0.90;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover .thumb-icon { transform: scale(1.1); }
+
+    .thumb-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 9px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 4px;
+      border: 1px solid rgba(232,169,23,0.4);
+    }
+
+    .thumb-badge.hot { background: var(--red-badge); color: var(--white); }
+
+    /* Card body */
+    .card-body {
+      padding: 20px 18px 0;
+      flex: 1;
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px; font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* Accordion bottom rows */
+    .card-accordion { margin-top: 16px; }
+
+    .accordion-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 18px;
+      border-top: 1px solid var(--gray-light);
+      cursor: pointer;
+      transition: var(--transition);
+      gap: 8px;
+    }
+
+    .accordion-row:hover { background: #fafbfc; }
+    .accordion-row:hover .acc-label { color: var(--navy); }
+    .accordion-row:hover .acc-arrow { color: var(--gold-dark); }
+
+    .acc-label {
+      font-size: 12.5px; font-weight: 600;
+      color: #374151;
+      display: flex; align-items: center; gap: 7px;
+      transition: var(--transition);
+    }
+
+    .acc-label .acc-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%; flex-shrink: 0;
+    }
+
+    .acc-arrow {
+      color: #9ca3af;
+      font-size: 13px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    /* Accordion content */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      background: #f9fafb;
+      font-size: 12px; color: #6b7280;
+      line-height: 1.6;
+      padding: 0 18px;
+    }
+
+    .accordion-content.open {
+      max-height: 120px;
+      padding: 10px 18px 12px;
+      border-top: 1px dashed var(--gray-light);
+    }
+
+    .accordion-row.active .acc-arrow { transform: rotate(90deg); color: var(--gold-dark); }
+
+    /* ============================================================
+       BENEFITS SECTION
+    ============================================================ */
+    #benefits {
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, #0f2a50 100%);
+      padding: 72px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #benefits::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -120px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(232,169,23,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    #benefits::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(100,180,255,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .benefits-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .benefits-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .benefits-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .benefits-header p { font-size: 14px; color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; }
+
+    .benefits-underline {
+      width: 56px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px; margin: 12px auto 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .benefit-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .benefit-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-4px); }
+    .benefit-card:hover::before { opacity: 1; }
+
+    .benefit-icon-wrap {
+      width: 66px; height: 66px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+      box-shadow: 0 6px 20px rgba(232,169,23,0.40);
+      transition: transform 0.3s;
+    }
+
+    .benefit-card:hover .benefit-icon-wrap { transform: scale(1.10) rotate(5deg); }
+
+    .benefit-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13.5px; font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.8px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .benefit-desc { font-size: 13px; color: rgba(255,255,255,0.60); line-height: 1.75; }
+
+    /* ============================================================
+       ABOUT + GALLERY SECTION
+    ============================================================ */
+    #about {
+      background: var(--white);
+      padding: 72px 20px 60px;
+    }
+
+    .about-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left: About text */
+    .about-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--gold-dark);
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .about-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .about-title span { color: var(--gold-dark); }
+
+    .about-text p {
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    /* Feature list */
+    .about-features { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+
+    .feat-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 13.5px; color: #374151; font-weight: 500;
+    }
+
+    .feat-ico {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+    }
+
+    /* Right: Gallery */
+    .gallery-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px; font-weight: 800;
+      color: var(--navy); margin-bottom: 18px;
+    }
+
+    .gallery-title span { color: var(--gold-dark); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      aspect-ratio: 4/3;
+      border-radius: 10px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      border: 2px solid var(--gray-light);
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover { transform: scale(1.03); border-color: var(--gold); box-shadow: 0 6px 20px rgba(232,169,23,0.20); }
+
+    .gallery-item.g1 { background: linear-gradient(145deg, #1a2e52, #2a4a84); }
+    .gallery-item.g2 { background: linear-gradient(145deg, #1a3520, #2a5530); }
+    .gallery-item.g3 { background: linear-gradient(145deg, #3a1a10, #6a3020); }
+    .gallery-item.g4 { background: linear-gradient(145deg, #1a1a3a, #2a2a60); }
+
+    .gal-ico { font-size: 36px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4)); }
+    .gal-lbl { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.80); letter-spacing: 0.5px; text-align: center; }
+
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: rgba(232,169,23,0.88);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 24px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .gallery-item:hover .gal-overlay { opacity: 1; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    #footer {
+      background: var(--navy-deep);
+      padding: 48px 20px 24px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand .logo-main { font-size: 20px; color: var(--white); margin-bottom: 10px; }
+    .footer-brand .logo-main span { color: var(--gold); }
+
+    .footer-brand p { font-size: 13px; line-height: 1.75; max-width: 280px; margin-bottom: 18px; }
+
+    .footer-socials { display: flex; gap: 10px; }
+
+    .f-social {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+
+    .f-social:hover { background: var(--gold); border-color: var(--gold); }
+    .f-social svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.7); }
+    .f-social:hover svg { fill: var(--navy); }
+
+    .footer-col h4 {
+      font-size: 13px; font-weight: 700;
+      color: var(--white); letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 16px; position: relative; padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 28px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+
+    .footer-col ul li a {
+      font-size: 13px; color: rgba(255,255,255,0.60);
+      transition: var(--transition);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .footer-col ul li a::before {
+      content: '›'; color: var(--gold); font-size: 16px; line-height: 1;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); padding-left: 4px; }
+
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: rgba(255,255,255,0.35);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    .footer-bottom a { color: var(--gold); }
+
+    /* ============================================================
+       SCROLL ANIMATION (JS driven)
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+  /* 1. TABLET & IPAD (Layar Menengah - max-width: 992px) */
+@media (max-width: 992px) {
+  /* Hero Section: Ditumpuk ke bawah agar tidak berdesakan */
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 20px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-tagline {
+    max-width: 100%;
+  }
+  .hero-right {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  .hero-service-box {
+    text-align: left; /* Teks list layanan dalam kotak tetap rata kiri */
+  }
+
+  /* Grid Layanan jadi 2 kolom */
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Bagian About (Sekilas Tentang) ditumpuk memanjang */
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* 2. MOBILE / SMARTPHONE (iPhone, Android - max-width: 768px) */
+@media (max-width: 768px) {
+  /* Topbar: Dikecilkan */
+  .topbar-left {
+    gap: 10px;
+  }
+  .topbar-item {
+    font-size: 11px;
+  }
+  
+  /* Navbar: Ubah menu jadi garis tiga (Hamburger) */
+  .hamburger {
+    display: flex !important; /* Munculkan tombol garis tiga */
+  }
+  .nav-menu {
+    position: absolute;
+    top: 66px; /* Letak di bawah navbar */
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    display: none; /* Sembunyikan default-nya */
+    align-items: flex-start;
+  }
+  .nav-menu.aktif {
+    display: flex; /* Muncul jika tombol ditekan */
+  }
+  .nav-menu li {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  /* Grid Layanan & Galeri Kampus jadi 1 Kolom Penuh */
+  .services-grid, .gallery-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* Sesuaikan proporsi gambar galeri dan ikon layanan di HP */
+  .gallery-item {
+    min-height: 200px;
+  }
+  .thumb-icon-img {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  /* Perkecil ukuran Font Hero Banner */
+  .hero-title {
+    font-size: 32px;
+  }
+}
+
+/* 3. HP LAYAR KECIL (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Tombol CTA Hero ditumpuk */
+  .hero-btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-primary, .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  /* Menyesuaikan ukuran Logo */
+  .logo-custom {
+    height: 35px;
+  }
+  .logo-main {
+    font-size: 14px;
+  }
+  .logo-sub {
+    font-size: 8px;
+  }
+}
+    /* --- CSS UNTUK LOGO GAMBAR --- */
+.logo-img {
+  height: 55px; /* Anda bisa mengubah angka ini untuk membesarkan/mengecilkan logo */
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+/* --- CSS UNTUK LOGO CUSTOM (HANYA IKON) --- */
+.logo-custom {
+  height: 45px; /* Menyesuaikan ukuran agar setara dengan teks di sebelahnya */
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+/* --- CSS UNTUK LOGO CUSTOM (DENGAN OUTLINE & SHADOW) --- */
+.logo-custom {
+  height: 45px; 
+  width: auto;
+  display: block;
+  object-fit: contain;
+
+  /* Efek Garis Tepi (Outline) & Bayangan */
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  padding: 3px;
+  background-color: var(--white);
+  box-shadow: 0 4px 10px rgba(11, 31, 58, 0.12);
+  transition: all 0.3s ease;
+}
+
+/* Efek saat kursor diarahkan ke logo */
+.logo-custom:hover {
+  border-color: var(--gold);
+  box-shadow: 0 6px 15px rgba(232, 169, 23, 0.25);
+  transform: translateY(-2px);
+}
+/* --- CSS UNTUK IKON PANEL STOK TERSEDIA --- */
+.panel-thumb img {
+  width: 45px;  /* Anda bisa membesarkan/mengecilkan angka ini jika gambarnya kurang pas */
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); /* Mempertahankan efek bayangan bawaan */
+  margin-bottom: 2px;
+}
+/* --- CSS UNTUK GAMBAR LAYANAN KAMI --- */
+.thumb-icon-img {   
+  width: 200px;  /* Sesuaikan ukuran gambar di sini */
+  height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); /* Memberi efek bayangan 3D */
+  transition: transform 0.4s;
+  z-index: 2;
+}
+
+/* Animasi membesar saat kartu disorot kursor */
+.service-card:hover .thumb-icon-img { 
+  transform: scale(1.15); 
+}
+/* --- CSS UNTUK GALERI FOTO FULL --- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  min-height: 180px; /* Mengatur tinggi kotak galeri */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  /* Menghilangkan background bawaan */
+  background: none !important; 
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Memastikan foto memenuhi kotak tanpa gepeng */
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1); /* Efek zoom tipis saat foto disorot */
+}
+
+/* Label teks di atas foto */
+.gallery-item .gal-lbl {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  background-color: rgba(11, 31, 58, 0.85); /* Background navy semi-transparan */
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Sembunyikan ikon emoji dan overlay lama */
+.gallery-item .gal-ico,
+.gallery-item .gal-overlay {
+  display: none !important;
+}
+/* ============================================================
+   PERBAIKAN FINAL KHUSUS LAYAR HP & TABLET
+============================================================ */
+@media (max-width: 768px) {
+  
+  /* 1. Memperbaiki area "Keunggulan Layanan Kami" menjadi 1 baris ke bawah */
+  .benefits-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* 2. Memperbaiki area Footer menjadi 1 baris ke bawah agar teks tidak terpotong */
+  .footer-top {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+
+  /* 3. Menyesuaikan lebar kartu Keunggulan agar pas di layar */
+  .benefit-card {
+    padding: 30px 20px !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+============================================================ -->
+<div id="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a href="https://wa.me/6281913052450" class="topbar-item">
+        <!-- WhatsApp SVG -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp
+      </a>
+      <a href="https://wa.me/6281913052450" class="topbar-item">
+        <svg viewBox="0 0 24 24">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a href="#" class="topbar-item">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Instagram
+      </a>
+    </div>
+   
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="navbar-inner">
+
+  <!-- Logo -->
+    <a href="#" class="logo-wrap">
+      
+      <!-- INI ADALAH LOGO BARU ANDA -->
+      <!-- Pastikan file gambar Anda sudah di-crop (hanya bagian ikon kapsulnya saja) -->
+      <img src="logo.jpeg" alt="Ikon Apotek Komponen" class="logo-custom">
+      
+      <!-- INI ADALAH TEKS YANG DIPERTAHANKAN -->
+      <div class="logo-text">
+        <span class="logo-main">APOTEK <span>KOMPONEN</span></span>
+        <span class="logo-sub">Kamal · Telang · Bangkalan</span>
+      </div>
+      
+    </a>
+
+    <!-- Nav links -->
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#intro">Profil</a></li>
+      <li><a href="#services">Layanan Kami</a></li>
+      <li><a href="#about">Galeri</a></li>
+      <li><a href="#footer">Kontak</a></li>
+      <li><a href="https://wa.me/6281913052450" class="nav-cta">WhatsApp Kami</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO BANNER SECTION
+============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-slice"></div>
+
+  <div class="hero-inner">
+
+    <!-- Left content -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="#e8a917"><circle cx="12" cy="12" r="10"/></svg>
+        Ekosistem Komponen Terpadu
+      </div>
+
+      <h1 class="hero-title">
+        Solusi Cepat &<br><span class="gold-txt">Tepat Waktu</span><br>Untuk Teknikmu
+      </h1>
+
+      <p class="hero-tagline">
+        Komponen, alat ukur, dan logistik COD — semua tersedia di satu tempat untuk inovator dan mahasiswa teknik.
+      </p>
+
+      <!-- Service list box -->
+      <div class="hero-service-box">
+        <h3>Layanan Kami</h3>
+        <ul>
+          <li><span class="dot"></span> Retail Komponen Elektronik</li>
+          <li><span class="dot"></span> Sewa Alat Ukur Profesional</li>
+          <li><span class="dot"></span> Jastip &amp; COD ke Lokasi</li>
+          <li><span class="dot"></span> Quality Control Komponen</li>
+        </ul>
+      </div>
+
+      <div class="hero-btn-group">
+        <a href="https://wa.me/6281913052450" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Hubungi Kami via WA
+        </a>
+        <a href="#services" class="btn-outline">Lihat Layanan ›</a>
+      </div>
+    </div>
+
+    <!-- Right: Panel mockup -->
+    <div class="hero-right">
+      <div class="hero-panel">
+        <p class="panel-title">Stok Tersedia</p>
+      <div class="panel-grid">
+          <!-- Item 1 -->
+          <div class="panel-thumb">
+            <img src="ikon-resistor.png" alt="Resistor">
+            <span>Resistor<br>&amp; Kapasitor</span>
+          </div>
+          <!-- Item 2 -->
+          <div class="panel-thumb">
+            <img src="ikon-led.png" alt="LED">
+            <span>LED &amp;<br>Dioda</span>
+          </div>
+          <!-- Item 3 -->
+          <div class="panel-thumb">
+            <img src="ikon-alat.png" alt="Alat Ukur">
+            <span>Alat<br>Ukur</span>
+          </div>
+          <!-- Item 4 -->
+          <div class="panel-thumb">
+            <img src="ikon-ic.png" alt="IC">
+            <span>IC &amp;<br>Mikrokontroler</span>
+          </div>
+        </div>
+        <div class="panel-stat">
+          <div>
+            <div class="stat-val">500+</div>
+            <div class="stat-lbl">Jenis Komponen</div>
+          </div>
+          <div>
+            <div class="stat-val">24/7</div>
+            <div class="stat-lbl">Order WA</div>
+          </div>
+          <div>
+            <div class="stat-val">COD</div>
+            <div class="stat-lbl">Area Kamal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+</a>
+
+<!-- ============================================================
+     INTRODUCTION TEXT
+============================================================ -->
+<section id="intro">
+  <div class="intro-inner reveal">
+    <div class="intro-tag">Tentang Kami</div>
+    <h2 class="intro-title">
+      Mitra Andalan Kebutuhan Teknik<br>
+      <span>Area Kamal–Telang</span>
+    </h2>
+    <p class="intro-desc">
+      Selamat datang di <strong>Apotek Komponen</strong>. Kami hadir sebagai ekosistem terpadu penyedia komponen esensial dan sewa alat ukur profesional, memberikan solusi logistik yang cepat, aman, dan tepat waktu untuk menunjang inovasi Anda di jam-jam krusial.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES GRID SECTION
+============================================================ -->
+<section id="services">
+  <div class="section-header reveal">
+    <h2>Layanan Kami</h2>
+    <p>Temukan berbagai layanan unggulan yang kami siapkan khusus untuk mahasiswa teknik dan inovator lokal.</p>
+    <div class="underline-bar"></div>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- CARD 1: Retail Komponen -->
+    <div class="service-card">
+      <div class="card-thumb t1">
+<img src="layanan-1.png" alt="Retail Komponen" class="thumb-icon-img">
+        <span class="thumb-badge">Tersedia</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Retail Komponen</h3>
+        <p class="card-desc">
+          Kami menyediakan komponen elektronik lengkap — resistor, kapasitor, IC, sensor, dan modul Arduino/ESP32 — siap diambil atau dikirim COD area Kamal-Telang.
+        </p>
+      </div>
+      <div class="card-accordion">
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Detail Layanan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Stok mencakup 500+ jenis komponen pasif &amp; aktif. Tersedia satuan maupun paket. Pemesanan via WhatsApp, pengiriman same-day untuk area Kamal dan Bangkalan.
+        </div>
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Syarat Ketentuan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Pemesanan minimal 1 pcs. Pembayaran di muka untuk order COD. Garansi komponen ori, retur dalam 3 hari jika terdapat kecacatan produk.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Sewa Alat -->
+    <div class="service-card">
+      <div class="card-thumb t2">
+        <img src="layanan-2.png" alt="Sewa Alat Ukur" class="thumb-icon-img">
+        <span class="thumb-badge hot">Populer</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Sewa Alat Ukur</h3>
+        <p class="card-desc">
+          Sewa multimeter digital, osiloskop, power supply, dan solder station profesional dengan harga terjangkau per hari tanpa biaya deposit besar.
+        </p>
+      </div>
+      <div class="card-accordion">
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Detail Layanan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Tersedia sewa per jam, harian, dan mingguan. Unit telah dikalibrasi sebelum dipinjamkan. Tersedia antar-jemput alat untuk area kampus UTM Kamal.
+        </div>
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Syarat Ketentuan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Wajib menyertakan KTM atau KTP. Denda kerusakan sesuai nilai alat. Pengembalian tepat waktu agar tidak dikenakan biaya tambahan.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 3: Jastip & COD -->
+    <div class="service-card">
+      <div class="card-thumb t3">
+        <img src="layanan-3.png" alt="Jastip COD" class="thumb-icon-img">
+        <span class="thumb-badge">COD Ready</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Jastip &amp; COD</h3>
+        <p class="card-desc">
+          Tidak sempat ke toko? Kami siap jastip komponen dari distributor luar kota dan antar langsung ke lokasi Anda — cepat, aman, dan terpercaya.
+        </p>
+      </div>
+      <div class="card-accordion">
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Detail Layanan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Jastip dari toko elektronik Surabaya (ITC Elektronik, Pasar Atom). Estimasi 1-2 hari kerja. COD di area kampus UTM, Kamal, dan Telang.
+        </div>
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Syarat Ketentuan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Biaya jastip ditentukan berdasarkan jarak dan bobot barang. DP 50% di muka. Barang dicek bersama saat serah terima.
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: Quality Control -->
+    <div class="service-card">
+      <div class="card-thumb t4">
+        <img src="layanan-4.png" alt="Quality Control" class="thumb-icon-img">
+        <span class="thumb-badge">Premium</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Quality Control (QC)</h3>
+        <p class="card-desc">
+          Kami menyediakan layanan pengecekan komponen bagi Anda yang meragukan kualitas stok lama atau barang bekas sebelum dipasang ke rangkaian penting.
+        </p>
+      </div>
+      <div class="card-accordion">
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Detail Layanan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Pengecekan mencakup: resistansi, kapasitansi, konduksi, threshold tegangan IC, dan uji fungsional modul. Laporan QC diberikan dalam format digital.
+        </div>
+        <div class="accordion-row" onclick="toggleAcc(this)">
+          <span class="acc-label"><span class="acc-dot"></span>Syarat Ketentuan</span>
+          <span class="acc-arrow">›</span>
+        </div>
+        <div class="accordion-content">
+          Tarif Rp 2.000 – 10.000 per komponen tergantung kompleksitas. Pengujian dilakukan maksimal 24 jam. Komponen dikembalikan utuh setelah pengujian.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     BENEFITS SECTION
+============================================================ -->
+<section id="benefits">
+  <div class="benefits-inner">
+
+    <div class="benefits-header reveal">
+      <h2>Keunggulan Layanan Kami</h2>
+      <p>Kami memahami kebutuhan mahasiswa teknik yang tidak mengenal waktu dan selalu dikejar deadline.</p>
+      <div class="benefits-underline"></div>
+    </div>
+
+    <div class="benefits-grid">
+
+      <!-- Benefit 1 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🌙</div>
+        <h3 class="benefit-title">Operasional Ekstra</h3>
+        <p class="benefit-desc">
+          Kami buka hingga pukul 23.00 WIB setiap harinya, siap menemani sesi kerja malam dan deadline tugas besar Anda.
+        </p>
+      </div>
+
+      <!-- Benefit 2 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🔍</div>
+        <h3 class="benefit-title">Quality Control</h3>
+        <p class="benefit-desc">
+          Setiap komponen yang kami jual telah melalui seleksi ketat. Kami berkomitmen hanya menyediakan barang berkualitas dan terverifikasi.
+        </p>
+      </div>
+
+      <!-- Benefit 3 -->
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🚀</div>
+        <h3 class="benefit-title">Kemudahan Logistik</h3>
+        <p class="benefit-desc">
+          Layanan COD, antar ke kampus, dan jastip kilat memastikan komponen sampai di tangan Anda tanpa perlu keluar jauh dari area kerja.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT & GALLERY SECTION
+============================================================ -->
+<section id="about">
+  <div class="about-inner">
+
+    <!-- Kolom Kiri: Tentang Kami -->
+    <div class="about-left reveal">
+      <div class="about-tag">Sekilas Tentang Kami</div>
+      <h2 class="about-title">
+        Sekilas Tentang<br><span>APOTEK KOMPONEN</span>
+      </h2>
+      <div class="about-text">
+        <p>
+          <strong>Apotek Komponen</strong> lahir dari keresahan nyata mahasiswa Teknik Elektro di kawasan Kamal–Telang yang seringkali kesulitan mendapatkan komponen elektronik di luar jam operasional toko konvensional. Kami hadir sebagai ekosistem solusi logistik yang gesit, menyediakan komponen esensial, alat ukur profesional, serta layanan jastip terpercaya — semuanya dalam satu ekosistem yang mudah diakses.
+        </p>
+        <p>
+          Dengan prinsip <em>"cepat, tepat, dan terjangkau"</em>, kami melayani inovator lokal, mahasiswa, dan penggemar elektronik yang membutuhkan respons cepat untuk mendukung proyek teknik mereka. Kami percaya bahwa akses terhadap komponen berkualitas seharusnya tidak menjadi hambatan bagi lahirnya inovasi berikutnya.
+        </p>
+      </div>
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-ico">🕙</div>
+          Operasional harian hingga 23.00 WIB
+        </div>
+        <div class="feat-item">
+          <div class="feat-ico">📦</div>
+          500+ jenis komponen siap stok
+        </div>
+        <div class="feat-item">
+          <div class="feat-ico">🤝</div>
+          COD area Kamal, Telang &amp; UTM
+        </div>
+        <div class="feat-item">
+          <div class="feat-ico">⚡</div>
+          Respon WA dalam 15 menit
+        </div>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Galeri -->
+    <div class="about-right reveal">
+      <h3 class="gallery-title">Tempat &amp; <span>Bernaung</span></h3>
+     <div class="gallery-grid">
+          
+          <div class="gallery-item">
+            <img src="kampus-utm.jpeg" alt="Kampus Universitas Trunojoyo Madura">
+            <div class="gal-lbl">Kampus UTM</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="fakultas.jpeg" alt="Fakultas Teknik">
+            <div class="gal-lbl">Fakultas Teknik</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="prodi-elektro.png" alt="Prodi Teknik Elektro">
+            <div class="gal-lbl">Prodi Teknik Elektro</div>
+          </div>
+
+          <div class="gallery-item">
+            <img src="kelompok-6.jpeg" alt="Kelompok 6 KWU">
+            <div class="gal-lbl">Kelompok 6 KWU</div>
+          </div>
+
+        </div>
+
+       
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer id="footer">
+  <div class="footer-inner">
+
+    <div class="footer-top">
+
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <div class="logo-main">APOTEK <span>KOMPONEN</span></div>
+        <p>
+          Mitra andalan kebutuhan teknik area Kamal–Telang. Komponen lengkap, sewa alat profesional, dan layanan COD — semuanya dalam satu ekosistem.
+        </p>
+        <div class="footer-socials">
+          <a class="f-social" href="#" title="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a class="f-social" href="#" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="f-social" href="https://wa.me/6281913052450" title="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#intro">Profil Kami</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#benefits">Keunggulan</a></li>
+          <li><a href="#about">Galeri</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="https://wa.me/6281913052450">WA: 0819-1305-2450</a></li>
+          <li><a href="#">IG: @apotek.komponen</a></li>
+          <li><a href="#">Jl. Raya Telang, Kamal No. 17,<br>&nbsp;&nbsp;&nbsp;&nbsp;Bangkalan, Madura</a></li>
+          <li><a href="#">Buka: 08.00 – 23.00 WIB</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Apotek Komponen. Hak Cipta Dilindungi Authorized.</span>
+      <span>Copyright @danudwrhm_</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* -----------------------------------------------
+     Hamburger / mobile menu
+  ----------------------------------------------- */
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const hb   = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    hb.classList.toggle('open');
+  }
+
+  /* Close menu when a link is clicked (mobile) */
+  document.querySelectorAll('#navMenu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    });
+  });
+
+  /* -----------------------------------------------
+     Accordion toggle
+  ----------------------------------------------- */
+  function toggleAcc(row) {
+    const content = row.nextElementSibling;
+    const isOpen  = content.classList.contains('open');
+
+    /* Close ALL accordions in the same card */
+    const card = row.closest('.service-card');
+    card.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    card.querySelectorAll('.accordion-row').forEach(r => r.classList.remove('active'));
+
+    if (!isOpen) {
+      content.classList.add('open');
+      row.classList.add('active');
+    }
+  }
+
+  /* -----------------------------------------------
+     Scroll reveal with IntersectionObserver
+  ----------------------------------------------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* Service cards (staggered) */
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.animationDelay = `${i * 0.1}s`;
+    const cardObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity  = '1';
+            entry.target.style.transform = 'translateY(0)';
+            cardObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    card.style.opacity  = '0';
+    card.style.transform = 'translateY(28px)';
+    card.style.transition = `opacity 0.6s ${i * 0.1}s ease, transform 0.6s ${i * 0.1}s ease, box-shadow 0.3s, transform 0.3s`;
+    cardObs.observe(card);
+  });
+
+  /* -----------------------------------------------
+     Active nav link on scroll
+  ----------------------------------------------- */
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks = document.querySelectorAll('#navMenu a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current ||
+          (current === '' && a.getAttribute('href') === '#')) {
+        a.classList.add('active');
+      }
+    });
+
+    /* Navbar shadow on scroll */
+    const nb = document.getElementById('navbar');
+    nb.style.boxShadow = window.scrollY > 10
+      ? '0 2px 20px rgba(11,31,58,0.16)'
+      : '0 2px 12px rgba(11,31,58,0.08)';
+  });
+</script>
+<script>
+  // Mengatur interaksi menu Garis Tiga (Hamburger Menu) pada layar HP/Tablet
+  const hamburger = document.querySelector('.hamburger');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if(hamburger) {
+    hamburger.addEventListener('click', function() {
+      // Menambah/menghapus animasi garis tiga disilang
+      this.classList.toggle('open');
+      // Menambah/menghapus menu dropdown
+      navMenu.classList.toggle('aktif');
+    });
+  }
+
+  // Jika salah satu menu diklik di HP, maka menu dropdown akan otomatis menutup
+  const navLinksList = document.querySelectorAll('.nav-menu li a');
+  navLinksList.forEach(link => {
+    link.addEventListener('click', () => {
+      if(hamburger.classList.contains('open')) {
+        hamburger.classList.remove('open');
+        navMenu.classList.remove('aktif');
+      }
+    });
+  });
+</script>
+</body>
+</html>
